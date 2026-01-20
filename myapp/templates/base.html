@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Auth Project</title>
+
+    <!-- Internal CSS -->
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+      }
+
+      /* Navbar */
+      .navbar {
+        background-color: #1e293b;
+        color: white;
+        padding: 12px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-brand {
+        color: white;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      .nav-link {
+        color: white;
+        margin-left: 15px;
+        text-decoration: none;
+      }
+
+      .nav-link:hover {
+        text-decoration: underline;
+      }
+
+      .nav-user {
+        margin-right: 10px;
+        font-weight: bold;
+      }
+
+      /* Page content */
+      .container {
+        padding: 40px;
+
+        /* Home page */
+        .home-card {
+          background-color: white;
+          padding: 30px;
+          max-width: 500px;
+          margin: 60px auto;
+          border-radius: 8px;
+          text-align: center;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .home-title {
+          margin-bottom: 20px;
+          color: #1e293b;
+        }
+
+        .home-info {
+          font-size: 16px;
+          color: #555;
+        }
+
+        .home-success {
+          font-size: 16px;
+          color: #2e7d32;
+          font-weight: bold;
+        }
+
+        .home-link {
+          color: #1976d2;
+          text-decoration: none;
+          font-weight: bold;
+        }
+
+        .home-link:hover {
+          text-decoration: underline;
+        }
+        /* Auth Forms */
+        .form-card {
+          background-color: #ffffff;
+          max-width: 400px;
+          margin: 80px auto;
+          padding: 30px;
+          border-radius: 8px;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-title {
+          text-align: center;
+          margin-bottom: 25px;
+          color: #1e293b;
+        }
+
+        .form-label {
+          display: block;
+          margin-bottom: 5px;
+          font-weight: bold;
+          color: #374151;
+        }
+
+        .form-input {
+          width: 100%;
+          padding: 10px;
+          margin-bottom: 18px;
+          border: 1px solid #cbd5e1;
+          border-radius: 5px;
+          font-size: 14px;
+        }
+
+        .form-input:focus {
+          outline: none;
+          border-color: #2563eb;
+        }
+
+        .form-button {
+          width: 100%;
+          padding: 10px;
+          background-color: #2563eb;
+          color: white;
+          border: none;
+          border-radius: 5px;
+          font-size: 15px;
+          cursor: pointer;
+        }
+
+        .form-button:hover {
+          background-color: #1e40af;
+        }
+        /* Profile Page */
+        .profile-card {
+          background-color: #ffffff;
+          max-width: 450px;
+          margin: 80px auto;
+          padding: 30px;
+          border-radius: 8px;
+          text-align: center;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-title {
+          margin-bottom: 20px;
+          color: #1e293b;
+        }
+
+        .profile-item {
+          font-size: 16px;
+          color: #374151;
+          margin: 12px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <a href="{% url 'home' %}" class="nav-brand">AuthApp</a>
+      </div>
+
+      <div class="nav-right">
+        {% if user.is_authenticated %}
+        <span class="nav-user">Hi, {{ user.username }}</span>
+        <a href="{% url 'profile' %}" class="nav-link">Profile</a>
+        <a href="{% url 'logout' %}" class="nav-link">Logout</a>
+        {% else %}
+        <a href="{% url 'login' %}" class="nav-link">Login</a>
+        <a href="{% url 'register' %}" class="nav-link">Register</a>
+        {% endif %}
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="container">{% block content %} {% endblock %}</main>
+  </body>
+</html>

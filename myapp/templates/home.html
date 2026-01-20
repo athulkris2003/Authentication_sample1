@@ -1,0 +1,18 @@
+{% extends 'base.html' %} {% block content %}
+<div class="home-card">
+  <h2 class="home-title">Welcome to the Django User Authentication Project!</h2>
+
+  {% if user.is_authenticated %}
+  <p class="home-success">
+    You are logged in as <strong>{{ user.username }}</strong>.
+  </p>
+  {% else %}
+  <p class="home-info">
+    Please
+    <a class="home-link" href="{% url 'login' %}">Login</a>
+    or
+    <a class="home-link" href="{% url 'register' %}">Register</a>.
+  </p>
+  {% endif %}
+</div>
+{% endblock %}
